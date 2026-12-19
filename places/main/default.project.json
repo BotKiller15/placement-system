@@ -12,6 +12,12 @@
       "$className": "ServerScriptService",
       "$path": "src/ServerScriptService"
     },
+    "SoundService": {
+      "$className": "SoundService",
+      "$properties": {
+        "DefaultListenerLocation": "Camera"
+      }
+    },
     "StarterPlayer": {
       "$className": "StarterPlayer",
       "StarterPlayerScripts": {
