@@ -2,6 +2,58 @@
   "name": "my-game",
   "tree": {
     "$className": "DataModel",
+    "Lighting": {
+      "$className": "Lighting",
+      "$properties": {
+        "Ambient": { "Color3": [0.27451, 0.27451, 0.27451] },
+        "Brightness": 3,
+        "ClockTime": 14.5,
+        "EnvironmentDiffuseScale": 1,
+        "EnvironmentSpecularScale": 1,
+        "GeographicLatitude": 0,
+        "GlobalShadows": true,
+        "LightingStyle": "Realistic",
+        "OutdoorAmbient": { "Color3": [0.27451, 0.27451, 0.27451] },
+        "Outlines": false,
+        "PrioritizeLightingQuality": true,
+        "ShadowSoftness": 0.2
+      },
+      "Atmosphere": {
+        "$className": "Atmosphere",
+        "$properties": {
+          "Color": { "Color3": [0.780392, 0.780392, 0.780392] },
+          "Decay": { "Color3": [0.415686, 0.439216, 0.490196] },
+          "Density": 0.3,
+          "Offset": 0.25
+        }
+      },
+      "Bloom": {
+        "$className": "BloomEffect",
+        "$properties": { "Intensity": 1, "Size": 24, "Threshold": 2 }
+      },
+      "DepthOfField": {
+        "$className": "DepthOfFieldEffect",
+        "$properties": { "Enabled": false, "FarIntensity": 0.1, "InFocusRadius": 30 }
+      },
+      "Sky": {
+        "$className": "Sky",
+        "$properties": {
+          "MoonTextureId": "rbxassetid://6444320592",
+          "SkyboxBk": "rbxassetid://6444884337",
+          "SkyboxDn": "rbxassetid://6444884785",
+          "SkyboxFt": "rbxassetid://6444884337",
+          "SkyboxLf": "rbxassetid://6444884337",
+          "SkyboxRt": "rbxassetid://6444884337",
+          "SkyboxUp": "rbxassetid://6412503613",
+          "SunAngularSize": 11,
+          "SunTextureId": "rbxassetid://6196665106"
+        }
+      },
+      "SunRays": {
+        "$className": "SunRaysEffect",
+        "$properties": { "Intensity": 0.01, "Spread": 0.1 }
+      }
+    },
     "ReplicatedStorage": {
       "$className": "ReplicatedStorage",
       "Packages": {
