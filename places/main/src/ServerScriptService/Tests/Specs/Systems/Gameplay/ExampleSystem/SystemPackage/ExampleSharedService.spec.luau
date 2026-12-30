@@ -6,7 +6,7 @@ const expect = JestGlobals.expect
 const it = JestGlobals.it
 
 const ExampleSharedService = require(
-	"@game/ServerScriptService/Modules/Systems/Gameplay/ExampleSystem/SystemPackage/ExampleSharedService"
+	"@game/ReplicatedStorage/Modules/Systems/Gameplay/ExampleSystem/SystemPackage/ExampleSharedService"
 )
 
 describe("ExampleSharedService", function()

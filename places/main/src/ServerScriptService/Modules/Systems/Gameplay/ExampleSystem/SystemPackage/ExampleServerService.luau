@@ -2,7 +2,9 @@
 
 const Players = game:GetService("Players")
 
-const ExampleSharedService = require("./ExampleSharedService")
+const ExampleSharedService = require(
+	"@game/ReplicatedStorage/Modules/Systems/Gameplay/ExampleSystem/SystemPackage/ExampleSharedService"
+)
 
 local Module = setmetatable({}, ExampleSharedService)
 

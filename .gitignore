@@ -1,5 +1,6 @@
 # Installed by `pesde install`
 roblox_packages/
+roblox_server_packages/
 lune_packages/
 luau_packages/
 .pesde/

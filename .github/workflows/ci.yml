@@ -78,7 +78,8 @@ jobs:
             rojo sourcemap "places/$place/default.project.json" -o sourcemap.json --absolute
             luau-lsp analyze --platform=roblox --sourcemap=sourcemap.json \
               --definitions:@roblox=globalTypes.None.d.luau \
-              --ignore="**/roblox_packages/**" "places/$place/src"
+              --ignore="**/roblox_packages/**" \
+              --ignore="**/roblox_server_packages/**" "places/$place/src"
           done
       - name: selene
         run: selene places tools
