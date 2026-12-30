@@ -26,7 +26,7 @@ folder name instead):
 ```
 rojo build places/main/default.project.json -o game.rbxl
 rojo sourcemap places/main/default.project.json -o sourcemap.json --absolute
-luau-lsp analyze --platform=roblox --sourcemap=sourcemap.json --definitions:@roblox=globalTypes.None.d.luau --ignore="**/roblox_packages/**" places/main/src
+luau-lsp analyze --platform=roblox --sourcemap=sourcemap.json --definitions:@roblox=globalTypes.None.d.luau --ignore="**/roblox_packages/**" --ignore="**/roblox_server_packages/**" places/main/src
 selene places tools
 stylua --check places tools
 ```
@@ -78,6 +78,16 @@ the staging experience**, and publishing a GitHub release publishes them to prod
 
 ## Project specifics
 
+- **Server Authority is on, so Module Loader's relocation is off.** Server Authority rejects string
+  attributes over 50 characters, and the loader (4.0.1) stores module paths in them. Never set
+  `RelocateToReplicatedStorage` or `RelocateToServerScriptService`: the loader errors and nothing
+  starts. This replaces the relocation rules in the `game-architecture` skill.
+- A system's shared and client modules live in `src/ReplicatedStorage/Modules/Systems`, and its
+  server modules in `src/ServerScriptService/Modules/Systems`, under the same category and system
+  folder. Both `Systems` folders carry the `LOAD_MODULE` tag. Client modules set `ClientOnly`.
+  Everything in the first folder reaches clients, so keep server code out of it.
+- Server-only pesde packages install into `roblox_server_packages`, mounted at
+  `ServerStorage.ServerPackages`.
 - Rojo is pinned in `rokit.toml` (7.7.1) and in the `rojo` dev dependency in `pesde.toml` (7.7.0,
   the newest on pesde's registry). Change both together.
 - Rojo 7.7.x can crash `rojo serve` when a folder is deleted or a folder module becomes a file

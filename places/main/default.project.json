@@ -10,7 +10,7 @@
         "ClockTime": 14.5,
         "EnvironmentDiffuseScale": 1,
         "EnvironmentSpecularScale": 1,
-        "GeographicLatitude": 0,
+        "GeographicLatitude": 32,
         "GlobalShadows": true,
         "LightingStyle": "Realistic",
         "OutdoorAmbient": { "Color3": [0.27451, 0.27451, 0.27451] },
@@ -54,8 +54,17 @@
         "$properties": { "Intensity": 0.01, "Spread": 0.1 }
       }
     },
+    "Players": {
+      "$className": "Players",
+      "$properties": {
+        "CharacterAutoLoads": false
+      }
+    },
     "ReplicatedStorage": {
       "$className": "ReplicatedStorage",
+      "Modules": {
+        "$path": "src/ReplicatedStorage/Modules"
+      },
       "Packages": {
         "$path": "../../roblox_packages"
       }
@@ -63,6 +72,12 @@
     "ServerScriptService": {
       "$className": "ServerScriptService",
       "$path": "src/ServerScriptService"
+    },
+    "ServerStorage": {
+      "$className": "ServerStorage",
+      "ServerPackages": {
+        "$path": "../../roblox_server_packages"
+      }
     },
     "SoundService": {
       "$className": "SoundService",
@@ -80,7 +95,12 @@
     "Workspace": {
       "$className": "Workspace",
       "$properties": {
-        "SignalBehavior": "Deferred"
+        "AuthorityMode": "Server",
+        "NextGenerationReplication": "Enabled",
+        "PlayerScriptsUseInputActionSystem": "Enabled",
+        "SignalBehavior": "Deferred",
+        "StreamingEnabled": true,
+        "UseFixedSimulation": "Enabled"
       },
       "$path": "src/Workspace",
       "$ignoreUnknownInstances": true
